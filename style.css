@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0b17;
+  --card: #111018;
+  --muted: #8d889d;
+  --text: #f9f9f9;
+  --input: #1f1b2b;
+  --accent: #8d00ff;
+  --accent-2: #3b82f6;
+  --shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+  --transition: 0.65s ease;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 20% 20%, rgba(141, 0, 255, 0.06), transparent 35%), radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.08), transparent 30%), var(--bg);
+  color: var(--text);
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  width: min(760px, 100%);
+  height: 460px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+.card-bg {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transform: translateX(100%);
+  transition: transform var(--transition);
+}
+
+.card[data-view="signup"] .card-bg {
+  transform: translateX(0);
+}
+
+.hero,
+.form {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  transition: transform var(--transition);
+}
+
+.hero {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 32px;
+  text-align: center;
+  color: var(--text);
+}
+
+.hero h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.hero.signin {
+  left: 50%;
+  transform: translateX(100%);
+}
+
+.hero.signin.active {
+  transform: translateX(0);
+}
+
+.hero.signup {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.hero.signup.active {
+  transform: translateX(0);
+}
+
+.form {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  background: inherit;
+}
+
+.form h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.form.signin {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.form.signin.active {
+  transform: translateX(0);
+}
+
+.form.signup {
+  left: 50%;
+  transform: translateX(100%);
+}
+
+.form.signup.active {
+  transform: translateX(0);
+}
+
+.sso {
+  display: flex;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  text-decoration: none;
+  text-align: center;
+}
+
+.form input {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--input);
+  color: var(--text);
+  padding: 14px 12px;
+  font-size: 14px;
+}
+
+.form input::placeholder {
+  color: var(--muted);
+}
+
+.primary,
+.ghost {
+  border: 0;
+  padding: 14px 0;
+  border-radius: 32px;
+  width: 160px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.primary {
+  color: var(--text);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 30px rgba(141, 0, 255, 0.35);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(141, 0, 255, 0.45);
+}
+
+.ghost {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ghost:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 840px) {
+  .card {
+    height: auto;
+    min-height: 640px;
+  }
+
+  .hero,
+  .form,
+  .card-bg {
+    position: relative;
+    width: 100%;
+    left: 0;
+    transform: none !important;
+  }
+
+  .card-bg {
+    height: 240px;
+  }
+
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+}
